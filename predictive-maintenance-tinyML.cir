@@ -1,0 +1,19 @@
+*  predictive-maintenance-tinyML
+* Exported by Mokxi (mokxi.com) for ngspice. Nodes are n1, n2, ...; 0 is ground.
+* Device cards are the ones the Mokxi engine solves with; op-amps are its
+* single-pole macromodel as a subcircuit.
+Dled1 n1 n2 LED_RED
+* OMITTED mpu60501 (mpu6050): mpu6050 has no SPICE element here
+* OMITTED l298n1 (l298n): l298n has no SPICE element here
+* OMITTED dcmotor1 (dcmotor): dcmotor has no SPICE element here
+Rr1 n1 n3 100
+* OMITTED esp322 (esp32): a board runs firmware, which SPICE cannot
+* OMITTED btn1 (pushbutton): pushbutton has no SPICE element here
+* OMITTED shield186501 (shield18650): shield18650 has no SPICE element here
+.model LED_RED D(Is=1.600455894918464e-15 N=2 Rs=12 Cjo=3e-11 Vj=1.5 M=0.33 Fc=0.5)
+V_mokxi_reference mokxi_reference 0 0
+.options rshunt=1e12
+.op
+.tran 0.00001 0.01
+.print tran v(n1)
+.end

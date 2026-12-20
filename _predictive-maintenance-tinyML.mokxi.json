@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "name": " predictive-maintenance-tinyML",
+  "parts": [
+    {
+      "id": "bb1",
+      "type": "breadboard",
+      "props": {},
+      "x": 0,
+      "y": 0,
+      "rot": 0
+    },
+    {
+      "id": "led1",
+      "type": "led",
+      "props": {
+        "color": "red"
+      },
+      "x": 560,
+      "y": 80,
+      "rot": 0
+    },
+    {
+      "id": "mpu60501",
+      "type": "mpu6050",
+      "props": {
+        "pitch": 0,
+        "roll": 0,
+        "temperature": 25
+      },
+      "x": 700,
+      "y": -80,
+      "rot": 0
+    },
+    {
+      "id": "l298n1",
+      "type": "l298n",
+      "props": {
+        "regulator": true,
+        "ena_jumper": true,
+        "enb_jumper": true
+      },
+      "x": 500,
+      "y": 500,
+      "rot": 90
+    },
+    {
+      "id": "dcmotor1",
+      "type": "dcmotor",
+      "props": {
+        "model": "custom",
+        "voltage": 6,
+        "rpm": 200,
+        "resistance": 6,
+        "inertia": 120,
+        "back_emf": 0.85
+      },
+      "x": 160,
+      "y": 520,
+      "rot": 0
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "props": {
+        "value": 100,
+        "power": "1/4 W"
+      },
+      "x": 540,
+      "y": 180,
+      "rot": 90
+    },
+    {
+      "id": "esp322",
+      "type": "esp32",
+      "props": {
+        "wifiRssi": -52,
+        "wifiSsid": "Mokxi-Lab",
+        "wifiPassword": "breadboard",
+        "wifiMac": ""
+      },
+      "x": 120,
+      "y": -20,
+      "rot": 90
+    },
+    {
+      "id": "btn1",
+      "type": "pushbutton",
+      "props": {
+        "bounce": "typical",
+        "ui_keys": "KeyA"
+      },
+      "x": 920,
+      "y": 140,
+      "rot": 90
+    },
+    {
+      "id": "shield186501",
+      "type": "shield18650",
+      "props": {
+        "cells": "2",
+        "charge": 100,
+        "on": true
+      },
+      "x": 840,
+      "y": 500,
+      "rot": 0
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "from": "esp322:D2",
+      "to": "bb1:c29",
+      "color": "#e8a33d",
+      "bends": [
+        {
+          "x": 160,
+          "y": 320
+        },
+        {
+          "x": 580,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "from": "esp322:GND",
+      "to": "bb1:tp6",
+      "color": "#000000",
+      "bends": [
+        {
+          "x": 160,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "from": "bb1:f30",
+      "to": "bb1:tp7",
+      "color": "#000000",
+      "bends": [
+        {
+          "x": 540,
+          "y": 160
+        },
+        {
+          "x": 500,
+          "y": 80
+        },
+        {
+          "x": 180,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "from": "bb1:c48",
+      "to": "esp322:D5",
+      "color": "#1f9d55",
+      "bends": [
+        {
+          "x": 960,
+          "y": 380
+        },
+        {
+          "x": 260,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "from": "bb1:h51",
+      "to": "bb1:tp8",
+      "color": "#000000",
+      "bends": [
+        {
+          "x": 1020,
+          "y": -80
+        },
+        {
+          "x": 200,
+          "y": -80
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "from": "mpu60501:VCC",
+      "to": "esp322:3V3",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 720,
+          "y": 420
+        },
+        {
+          "x": 120,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "from": "mpu60501:GND",
+      "to": "bb1:tp9",
+      "color": "#000000",
+      "bends": [
+        {
+          "x": 740,
+          "y": 100
+        },
+        {
+          "x": 700,
+          "y": 100
+        },
+        {
+          "x": 700,
+          "y": 0
+        },
+        {
+          "x": 220,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "from": "mpu60501:SCL",
+      "to": "esp322:D22",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 760,
+          "y": 460
+        },
+        {
+          "x": 380,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "from": "mpu60501:SDA",
+      "to": "esp322:D21",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 780,
+          "y": 740
+        },
+        {
+          "x": 320,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "from": "l298n1:ENA",
+      "to": "esp322:D23",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 400,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "from": "l298n1:IN1",
+      "to": "esp322:D18",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 440,
+          "y": 620
+        },
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 280,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "from": "l298n1:IN2",
+      "to": "esp322:D19",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 360,
+          "y": 640
+        },
+        {
+          "x": 360,
+          "y": 460
+        },
+        {
+          "x": 300,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "from": "l298n1:GND",
+      "to": "bb1:tp10",
+      "color": "#000000",
+      "bends": [
+        {
+          "x": 480,
+          "y": 540
+        },
+        {
+          "x": 480,
+          "y": -40
+        },
+        {
+          "x": 240,
+          "y": -40
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "from": "l298n1:OUT1",
+      "to": "dcmotor1:1",
+      "color": "#ffdd00",
+      "bends": [
+        {
+          "x": 680,
+          "y": 420
+        },
+        {
+          "x": 120,
+          "y": 420
+        },
+        {
+          "x": 120,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "from": "l298n1:OUT2",
+      "to": "dcmotor1:2",
+      "color": "#ffdd00",
+      "bends": [
+        {
+          "x": 640,
+          "y": -140
+        },
+        {
+          "x": 0,
+          "y": -140
+        },
+        {
+          "x": 0,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "from": "l298n1:GND",
+      "to": "shield186501:GND",
+      "color": "#000000",
+      "bends": [
+        {
+          "x": 480,
+          "y": 540
+        },
+        {
+          "x": 480,
+          "y": 780
+        },
+        {
+          "x": 1000,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "from": "shield186501:5V",
+      "to": "l298n1:12V",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 920,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 520
+        }
+      ]
+    }
+  ],
+  "projects": {
+    "*": {
+      "files": {
+        "sketch.ino": "// Mokxi.\n// This circuit has no board, so Run simulates the parts only.\n// Add a board and pick a program in its Firmware panel: the editor then shows\n// that program's source, and Run builds what you type here for that board.\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n"
+      },
+      "main": "sketch.ino"
+    },
+    "esp322": {
+      "files": {
+        "sketch.ino": "#include <Wire.h>\n#include <MPU6050.h>\n\nMPU6050 mpu;\n\nconst int IN1 = 18;\nconst int IN2 = 19;\nconst int ENA = 23;\nconst int PINO_BOTAO = 5;\n\nconst int VELOCIDADE_NORMAL = 200;\nconst int VELOCIDADE_REDUZIDA = 100;\n\nint cenarioAtual = 0;\n\nbool estadoAnteriorBotao = HIGH;\nunsigned long ultimoDebounce = 0;\nconst unsigned long ATRASO_DEBOUNCE = 200;\n\nvoid aplicarVelocidade(int alvo) {\n  ledcWrite(ENA, 255); // kick-start\n  delay(150);\n  ledcWrite(ENA, alvo);\n}\n\nvoid aplicarCenario(int indice) {\n  cenarioAtual = indice;\n  switch (cenarioAtual) {\n    case 0: aplicarVelocidade(VELOCIDADE_NORMAL); break;\n    case 1: aplicarVelocidade(VELOCIDADE_NORMAL); break;\n    case 2: aplicarVelocidade(VELOCIDADE_REDUZIDA); break;\n    case 3: aplicarVelocidade(VELOCIDADE_NORMAL); break;\n  }\n}\n\nvoid verificarBotao() {\n  bool estadoAtual = digitalRead(PINO_BOTAO);\n  if (estadoAtual == LOW && estadoAnteriorBotao == HIGH && (millis() - ultimoDebounce > ATRASO_DEBOUNCE)) {\n    aplicarCenario((cenarioAtual + 1) % 4);\n    ultimoDebounce = millis();\n  }\n  estadoAnteriorBotao = estadoAtual;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(21, 22);\n  delay(500);\n\n  mpu.initialize();\n  if (!mpu.testConnection()) {\n    Serial.println(\"Aviso: testConnection() falhou (MPU6500, WHO_AM_I=0x70). Prosseguindo.\");\n  }\n\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n  pinMode(PINO_BOTAO, INPUT_PULLUP);\n  ledcAttach(ENA, 5000, 8);\n\n  digitalWrite(IN1, HIGH);\n  digitalWrite(IN2, LOW);\n  aplicarVelocidade(VELOCIDADE_NORMAL);\n}\n\nvoid loop() {\n  verificarBotao();\n\n  int16_t ax, ay, az;\n  mpu.getAcceleration(&ax, &ay, &az);\n  float ax_g = ax / 16384.0;\n  float ay_g = ay / 16384.0;\n  float az_g = az / 16384.0;\n\n  Serial.print(ax_g, 4); Serial.print(\",\");\n  Serial.print(ay_g, 4); Serial.print(\",\");\n  Serial.println(az_g, 4);\n\n  delay(10); // ~100 amostras por segundo\n}"
+      },
+      "main": "sketch.ino"
+    }
+  }
+}
